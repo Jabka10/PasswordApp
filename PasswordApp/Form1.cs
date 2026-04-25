@@ -190,6 +190,12 @@ namespace PasswordApp
 
         private void CheckPassword(string password)
         {
+            EvaluatePasswordStrength(password);
+        }
+
+        // Метод для оценки защищенности пароля
+        private void EvaluatePasswordStrength(string password)
+        {
             int requiredLength;
             if (!int.TryParse(numericUpDown1.Text, out requiredLength))
             {
@@ -240,8 +246,9 @@ namespace PasswordApp
                     pictureBox1.Image = null;
                 }
 
-                string goodImagePath = @"C:\Users\anohina_sa\Pictures\good_password.png";
-                string badImagePath = @"C:\Users\anohina_sa\Pictures\bad_password.png";
+                // Используем относительные пути вместо хардкода
+                string goodImagePath = Path.Combine(Application.StartupPath, "Images", "good_password.png");
+                string badImagePath = Path.Combine(Application.StartupPath, "Images", "bad_password.png");
 
                 // Проверяем существование файлов
                 bool goodExists = System.IO.File.Exists(goodImagePath);
@@ -255,6 +262,11 @@ namespace PasswordApp
                         pictureBox1.Image = Image.FromFile(goodImagePath);
                         pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
                     }
+                    else
+                    {
+                        // Создаем заглушку, если файл не найден
+                        pictureBox1.Image = CreateStatusImage(true);
+                    }
 
                     textBox3.Text = "Пароль хорошо защищенный :)";
                     textBox3.ForeColor = System.Drawing.Color.Black;
@@ -267,6 +279,11 @@ namespace PasswordApp
                     {
                         pictureBox1.Image = Image.FromFile(badImagePath);
                         pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+                    }
+                    else
+                    {
+                        // Создаем заглушку, если файл не найден
+                        pictureBox1.Image = CreateStatusImage(false);
                     }
 
                     textBox3.Text = "Пароль плохо защищенный :(";
@@ -283,87 +300,20 @@ namespace PasswordApp
                 MessageBox.Show($"Ошибка загрузки картинки: {ex.Message}");
             }
         }
-        // Метод для создания простой картинки, если файл не найден
-        private void EvaluatePasswordStrength(string password)
+
+        // Метод для создания простой картинки-заглушки
+        private Image CreateStatusImage(bool isGood)
         {
-            int requiredLength;
-            if (!int.TryParse(numericUpDown1.Text, out requiredLength))
+            Bitmap bmp = new Bitmap(166, 167);
+            using (Graphics g = Graphics.FromImage(bmp))
             {
-                requiredLength = password.Length;
+                g.Clear(isGood ? Color.LightGreen : Color.LightCoral);
+                string text = isGood ? "Good Password!" : "Bad Password!";
+                g.DrawString(text, new Font("Arial", 14), 
+                    isGood ? Brushes.DarkGreen : Brushes.DarkRed, 
+                    new PointF(10, 70));
             }
-
-            // Проверяем все критерии
-            bool hasLatin = Regex.IsMatch(password, "[A-Za-z]");
-            bool hasRussian = Regex.IsMatch(password, "[А-Яа-я]");
-            bool hasLowercase = Regex.IsMatch(password, "[a-zа-я]");
-            bool hasUppercase = Regex.IsMatch(password, "[A-ZА-Я]");
-            bool hasDigits = Regex.IsMatch(password, "[0-9]");
-            bool hasSpecial = Regex.IsMatch(password, "[!@#$%^&*(),.?\":{}|<>]");
-            bool hasUnique = password.Distinct().Count() == password.Length;
-            bool hasCorrectLength = password.Length == requiredLength;
-
-            // Подсчитываем количество выполненных критериев
-            int criteriaCount = 0;
-            if (hasLatin) criteriaCount++;
-            if (hasRussian) criteriaCount++;
-            if (hasLowercase) criteriaCount++;
-            if (hasUppercase) criteriaCount++;
-            if (hasDigits) criteriaCount++;
-            if (hasSpecial) criteriaCount++;
-            if (hasUnique) criteriaCount++;
-            if (hasCorrectLength) criteriaCount++;
-
-            try
-            {
-                // Очищаем предыдущее изображение, если есть
-                if (pictureBox1.Image != null)
-                {
-                    pictureBox1.Image.Dispose();
-                    pictureBox1.Image = null;
-                }
-
-                string goodImagePath = @"C:\Users\anohina_sa\Pictures\good_password.png";
-                string badImagePath = @"C:\Users\anohina_sa\Pictures\bad_password.png";
-
-                // Проверяем существование файлов
-                bool goodExists = System.IO.File.Exists(goodImagePath);
-                bool badExists = System.IO.File.Exists(badImagePath);
-
-                if (criteriaCount > 4)
-                {
-                    // Пароль хорошо защищен
-                    if (goodExists)
-                    {
-                        pictureBox1.Image = Image.FromFile(goodImagePath);
-                        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-                    }
-
-                    textBox3.Text = "Пароль хорошо защищенный :)";
-                    textBox3.ForeColor = System.Drawing.Color.Black;
-                    textBox3.BackColor = System.Drawing.Color.DarkSeaGreen;
-                }
-                else
-                {
-                    // Пароль плохо защищен
-                    if (badExists)
-                    {
-                        pictureBox1.Image = Image.FromFile(badImagePath);
-                        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-                    }
-
-                    textBox3.Text = "Пароль плохо защищенный :(";
-                    textBox3.ForeColor = System.Drawing.Color.Black;
-                    textBox3.BackColor = System.Drawing.Color.IndianRed;
-                }
-
-                textBox3.TextAlign = HorizontalAlignment.Center;
-                textBox3.Font = new Font(textBox3.Font, FontStyle.Regular);
-                textBox3.ReadOnly = true;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка загрузки картинки: {ex.Message}");
-            }
+            return bmp;
         }
         // Метод для проверки соответствия пароля выбранным критериям
         private bool CheckPasswordAgainstCriteria(string password)

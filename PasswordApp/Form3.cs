@@ -8,12 +8,8 @@ namespace PasswordApp
 {
     public partial class Form3 : Form
     {
-        // База данных пользователей (телефон -> пароль)
-        private Dictionary<string, string> userPhones = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            { "+7 (999) 123-45-67", "admin123" },
-            { "+7 (999) 765-43-21", "user123" }
-        };
+        // Используем общую базу данных пользователей из UserDatabase
+        private Dictionary<string, string> userPhones => UserDatabase.UserPhones;
 
         private string _enteredPhone = "";
         private string _generatedCode = "";
