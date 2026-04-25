@@ -8,9 +8,11 @@ namespace PasswordApp
 {
     public partial class LoginForm : Form
     {
-        // База пользователей (админ создается автоматически)
-        private Dictionary<string, string> users = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        private Dictionary<string, string> userRoles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        // Используем общую базу данных пользователей из UserDatabase
+        private Dictionary<string, string> users => UserDatabase.UserLogins;
+        private Dictionary<string, string> userRoles => UserDatabase.UserRoles;
+        private Image _mainImage = null;
+        private Image _errorImage = null;
 
         public string LoggedInUser { get; private set; }
         public string UserRole { get; private set; }
@@ -19,29 +21,8 @@ namespace PasswordApp
         {
             InitializeComponent();
 
-            // Создаем админа при запуске
-            CreateAdminUser();
-
             // Загружаем картинки
             LoadImages();
-        }
-
-        // Создание администратора
-        private void CreateAdminUser()
-        {
-            // Добавляем админа в базу
-            if (!users.ContainsKey("admin"))
-            {
-                users.Add("admin", "admin123");
-                userRoles.Add("admin", "Admin");
-            }
-
-            // Можно добавить и обычного пользователя для теста
-            if (!users.ContainsKey("user"))
-            {
-                users.Add("user", "user123");
-                userRoles.Add("user", "User");
-            }
         }
 
         // Загрузка картинок
@@ -55,23 +36,68 @@ namespace PasswordApp
                 string mainImagePath = Path.Combine(imagePath, "login.png");
                 if (File.Exists(mainImagePath))
                 {
-                    
+                    _mainImage = Image.FromFile(mainImagePath);
+                    pictureBoxMain.Image = _mainImage;
+                    pictureBoxMain.Visible = true;
+                    pictureBoxError.Visible = false;
+                }
+                else
+                {
+                    // Если картинки нет, создаем заглушку
+                    _mainImage = new Bitmap(150, 150);
+                    using (Graphics g = Graphics.FromImage(_mainImage))
+                    {
+                        g.Clear(Color.LightBlue);
+                        g.DrawString("Login", new Font("Arial", 16), Brushes.DarkBlue, new PointF(40, 60));
+                    }
+                    pictureBoxMain.Image = _mainImage;
+                    pictureBoxMain.Visible = true;
+                    pictureBoxError.Visible = false;
                 }
 
                 // Загружаем картинку ошибки
                 string errorImagePath = Path.Combine(imagePath, "error.png");
                 if (File.Exists(errorImagePath))
                 {
-                    
+                    _errorImage = Image.FromFile(errorImagePath);
+                }
+                else
+                {
+                    // Если картинки нет, создаем заглушку
+                    _errorImage = new Bitmap(150, 150);
+                    using (Graphics g = Graphics.FromImage(_errorImage))
+                    {
+                        g.Clear(Color.LightCoral);
+                        g.DrawString("Error!", new Font("Arial", 16), Brushes.DarkRed, new PointF(35, 60));
+                    }
                 }
 
                 // Показываем основную картинку, ошибку скрываем
-               
+                pictureBoxMain.Visible = true;
+                pictureBoxError.Visible = false;
             }
             catch (Exception ex)
             {
-                // Если картинки не загрузились, просто скрываем их
-               
+                // Если картинки не загрузились, создаем заглушки
+                _mainImage = new Bitmap(150, 150);
+                _errorImage = new Bitmap(150, 150);
+                
+                using (Graphics g = Graphics.FromImage(_mainImage))
+                {
+                    g.Clear(Color.LightBlue);
+                    g.DrawString("Login", new Font("Arial", 16), Brushes.DarkBlue, new PointF(40, 60));
+                }
+                
+                using (Graphics g = Graphics.FromImage(_errorImage))
+                {
+                    g.Clear(Color.LightCoral);
+                    g.DrawString("Error!", new Font("Arial", 16), Brushes.DarkRed, new PointF(35, 60));
+                }
+                
+                pictureBoxMain.Image = _mainImage;
+                pictureBoxMain.Visible = true;
+                pictureBoxError.Visible = false;
+                
                 Console.WriteLine("Ошибка загрузки картинок: " + ex.Message);
             }
         }
@@ -83,7 +109,8 @@ namespace PasswordApp
             string password = txtPassword.Text;
 
             // Сбрасываем картинки
-           
+            pictureBoxMain.Visible = true;
+            pictureBoxError.Visible = false;
             lblError.Text = "";
 
             // Проверка на пустые поля
@@ -135,20 +162,24 @@ namespace PasswordApp
         // Показ картинки ошибки
         private void ShowErrorImage()
         {
-            
+            pictureBoxMain.Visible = false;
+            pictureBoxError.Image = _errorImage;
+            pictureBoxError.Visible = true;
         }
 
         // При изменении текста в поле логина
         private void txtUsername_TextChanged(object sender, EventArgs e)
         {
-            
+            pictureBoxMain.Visible = true;
+            pictureBoxError.Visible = false;
             lblError.Text = "";
         }
 
         // При изменении текста в поле пароля
         private void txtPassword_TextChanged(object sender, EventArgs e)
         {
-           
+            pictureBoxMain.Visible = true;
+            pictureBoxError.Visible = false;
             lblError.Text = "";
         }
 
@@ -178,7 +209,18 @@ namespace PasswordApp
 
         private void pictureBoxError_Click(object sender, EventArgs e)
         {
+            // Пустой обработчик для pictureBoxError
+        }
 
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _mainImage?.Dispose();
+                _errorImage?.Dispose();
+                components?.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
         private void btnRegister_Click_Click(object sender, EventArgs e)

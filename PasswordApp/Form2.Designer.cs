@@ -34,6 +34,10 @@
             this.lblError = new System.Windows.Forms.Label();
             this.btnForgotPassword = new System.Windows.Forms.Button();
             this.btnRegister_Click = new System.Windows.Forms.Button();
+            this.pictureBoxError = new System.Windows.Forms.PictureBox();
+            this.pictureBoxMain = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxError)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxMain)).BeginInit();
             this.SuspendLayout();
             // 
             // txtUsername
@@ -101,11 +105,32 @@
             this.btnRegister_Click.UseVisualStyleBackColor = true;
             this.btnRegister_Click.Click += new System.EventHandler(this.btnRegister_Click_Click);
             // 
+            // pictureBoxError
+            // 
+            this.pictureBoxError.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureBoxError.Location = new System.Drawing.Point(400, 100);
+            this.pictureBoxError.Name = "pictureBoxError";
+            this.pictureBoxError.Size = new System.Drawing.Size(150, 150);
+            this.pictureBoxError.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBoxError.TabStop = false;
+            this.pictureBoxError.Visible = false;
+            // 
+            // pictureBoxMain
+            // 
+            this.pictureBoxMain.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureBoxMain.Location = new System.Drawing.Point(400, 100);
+            this.pictureBoxMain.Name = "pictureBoxMain";
+            this.pictureBoxMain.Size = new System.Drawing.Size(150, 150);
+            this.pictureBoxMain.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBoxMain.TabStop = false;
+            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(927, 469);
+            this.Controls.Add(this.pictureBoxError);
+            this.Controls.Add(this.pictureBoxMain);
             this.Controls.Add(this.btnRegister_Click);
             this.Controls.Add(this.lblError);
             this.Controls.Add(this.btnForgotPassword);
@@ -119,6 +144,8 @@
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Вход в систему";
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxError)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxMain)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -132,5 +159,7 @@
         private System.Windows.Forms.Button btnForgotPassword;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnRegister_Click;
+        private System.Windows.Forms.PictureBox pictureBoxError;
+        private System.Windows.Forms.PictureBox pictureBoxMain;
     }
 }
