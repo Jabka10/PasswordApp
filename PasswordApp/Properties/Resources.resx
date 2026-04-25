@@ -124,4 +124,10 @@
   <data name="musya_eto" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\musya_eto.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="good_password" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\good_password.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bad_password" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bad_password.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

@@ -63,6 +63,16 @@ namespace PasswordApp.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap mys {
+            get {
+                object obj = ResourceManager.GetObject("mys", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap musya_eto {
             get {
                 object obj = ResourceManager.GetObject("musya_eto", resourceCulture);
@@ -73,9 +83,19 @@ namespace PasswordApp.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap mys {
+        internal static System.Drawing.Bitmap good_password {
             get {
-                object obj = ResourceManager.GetObject("mys", resourceCulture);
+                object obj = ResourceManager.GetObject("good_password", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap bad_password {
+            get {
+                object obj = ResourceManager.GetObject("bad_password", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

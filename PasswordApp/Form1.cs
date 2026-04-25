@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -246,25 +247,21 @@ namespace PasswordApp
                     pictureBox1.Image = null;
                 }
 
-                // Используем относительные пути вместо хардкода
-                string goodImagePath = Path.Combine(Application.StartupPath, "Images", "good_password.png");
-                string badImagePath = Path.Combine(Application.StartupPath, "Images", "bad_password.png");
-
-                // Проверяем существование файлов
-                bool goodExists = System.IO.File.Exists(goodImagePath);
-                bool badExists = System.IO.File.Exists(badImagePath);
+                // Используем ресурсы проекта вместо файлов
+                Image goodImage = PasswordApp.Properties.Resources.good_password;
+                Image badImage = PasswordApp.Properties.Resources.bad_password;
 
                 if (criteriaCount > 4)
                 {
                     // Пароль хорошо защищен
-                    if (goodExists)
+                    if (goodImage != null)
                     {
-                        pictureBox1.Image = Image.FromFile(goodImagePath);
+                        pictureBox1.Image = goodImage;
                         pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
                     }
                     else
                     {
-                        // Создаем заглушку, если файл не найден
+                        // Создаем заглушку, если ресурс не найден
                         pictureBox1.Image = CreateStatusImage(true);
                     }
 
@@ -275,14 +272,14 @@ namespace PasswordApp
                 else
                 {
                     // Пароль плохо защищен
-                    if (badExists)
+                    if (badImage != null)
                     {
-                        pictureBox1.Image = Image.FromFile(badImagePath);
+                        pictureBox1.Image = badImage;
                         pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
                     }
                     else
                     {
-                        // Создаем заглушку, если файл не найден
+                        // Создаем заглушку, если ресурс не найден
                         pictureBox1.Image = CreateStatusImage(false);
                     }
 
