@@ -10,18 +10,21 @@
 
 # Dependencies
 packages/
-bin/
-obj/
+node_modules/
 
-# User-specific files
+# IDE specific
 .vs/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
+.vshost.exe
+.user
+.suo
+.ReSharper*/
+_IternCache/
+.vscode/
 
-# Environment specific
-.env
-.env.local
-*.local
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Configuration
+*.userprefs
 ```
